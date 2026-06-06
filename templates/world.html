@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ language }} Realm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="{{ bg }}">
+
+    <!-- TOP PLAYER BAR -->
+
+    <div class="topbar">
+
+        <div>❤️ {{ player.lives }}</div>
+
+        <div>💎 {{ player.gems }}</div>
+
+        <div>🪙 {{ player.coins }}</div>
+
+        <div>⭐ {{ player.xp }}</div>
+
+        <div>🏆 Level {{ player.level }}</div>
+
+        <div>⚔️ {{ player.weapon }}</div>
+
+        <div>⏰ <span id="timer">30</span></div>
+
+    </div>
+
+    <!-- QUESTION AREA -->
+
+    <div class="question-card">
+
+        <h2>{{ realm }}</h2>
+
+        <h1>
+            Question {{ question_id + 1 }}
+        </h1>
+
+        <p class="question-text">
+            {{ question.question }}
+        </p>
+
+        <!-- HINT BUTTON -->
+
+        <button
+            type="button"
+            class="hint-btn"
+            onclick="showHint()">
+
+            💡 Show Hint
+
+        </button>
+
+        <!-- HINT BOX -->
+
+        <div
+            id="hintBox"
+            class="hint-box">
+
+            {{ question.hint }}
+
+        </div>
+
+        <!-- ANSWER FORM -->
+
+        <form
+            action="/check-answer/{{ language }}/{{ question_id }}"
+            method="POST">
+
+            <div class="options-grid">
+
+                {% for option in question.options %}
+
+                <button
+                    type="submit"
+                    class="option-card"
+                    name="answer"
+                    value="{{ option }}">
+
+                    <span class="option-letter">
+
+                        {{ ['A','B','C','D'][loop.index0] }}
+
+                    </span>
+
+                    <span class="option-text">
+
+                        {{ option }}
+
+                    </span>
+
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
